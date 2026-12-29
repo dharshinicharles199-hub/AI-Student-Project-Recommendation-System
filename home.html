@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><h1>Find a project that fits what you already know</h1>
+<p class="lead">Tell us your skills, department and level. Get matched project ideas with the tools you need.</p>
+<a class="btn btn-warning btn-lg" href="{{ url_for('profile' if session.role == 'student' else 'register') }}">Get my recommendations</a>
+<a class="btn btn-outline-light btn-lg" href="{{ url_for('projects') }}">Browse projects</a></section>
+<div class="row g-4 mt-2">{% for t, d in [('1. Fill your profile','Department, year, skills and interests.'),('2. Get matches','Projects are ranked by how closely they fit you.'),('3. Save and build','Keep favourites and revisit past results.')] %}
+<div class="col-md-4"><h2 class="h5">{{ t }}</h2><p>{{ d }}</p></div>{% endfor %}</div>{% endblock %}

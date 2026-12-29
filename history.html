@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1 class="h3">Recommendation history</h1>
+{% for r in rows %}<div class="panel mb-3"><strong>{{ r.created_at }}</strong><div class="small">Skills used: {{ r.skills }}</div><ul class="mb-0">
+{% for i in r['items'] %}<li><a href="{{ url_for('detail', pid=i.id) }}">{{ i.title }}</a> ({{ i.score }}/100)</li>{% else %}<li>No matches found</li>{% endfor %}</ul></div>
+{% else %}<p>No history yet. Run a recommendation from your <a href="{{ url_for('profile') }}">profile</a>.</p>{% endfor %}{% endblock %}

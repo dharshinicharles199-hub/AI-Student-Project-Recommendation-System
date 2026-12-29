@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}<h1 class="h3 mb-3">{{ heading }}</h1>
+{% if search %}<form class="row g-2 mb-4">
+<div class="col-md-5"><input class="form-control" name="q" aria-label="Search" placeholder="Search title, skill or technology" value="{{ request.args.q }}"></div>
+{% for key, label, options in [('domain','All domains',DOMAINS),('difficulty','All levels',LEVELS)] %}<div class="col-6 col-md-3"><select class="form-select" name="{{ key }}" aria-label="{{ label }}"><option value="">{{ label }}</option>{% for o in options %}<option {% if request.args.get(key) == o %}selected{% endif %}>{{ o }}</option>{% endfor %}</select></div>{% endfor %}
+<div class="col-md-1"><button class="btn btn-primary w-100">Search</button></div></form>{% endif %}
+<div class="row g-3">{% for p in projects %}<div class="col-md-6 col-lg-4"><article class="panel h-100">
+<h2 class="h5"><a href="{{ url_for('detail', pid=p.id) }}">{{ p.title }}</a></h2>
+<p class="small text-muted">{{ p.domain }}, {{ p.difficulty }}</p><p>{{ p.description }}</p>
+{% if p.score is defined %}<strong>Match score: {{ p.score }}/100</strong><div class="small">{{ 'Your matching skills: ' ~ p.matched if p.matched else 'Matched on interests or topic' }}</div>{% endif %}
+</article></div>{% else %}<p>No projects here yet. Try other search words, update your profile, or <a href="{{ url_for('projects') }}">browse all</a>.</p>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}<div class="panel mx-auto wide"><h1 class="h3">Your profile</h1>
+<form method="post" class="row g-3"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label class="col-12">Name<input class="form-control" name="name" required maxlength="80" value="{{ u.name }}"></label>
+{% for key, label, options in [('department','Department',DEPARTMENTS),('year','Year',['1','2','3','4']),('domain','Domain',DOMAINS),('experience','Your experience',LEVELS),('difficulty','Project difficulty',LEVELS)] %}
+<label class="col-md-6">{{ label }}<select class="form-select" name="{{ key }}" required><option value="">Choose</option>
+{% for o in options %}<option {% if u[key] == o %}selected{% endif %}>{{ o }}</option>{% endfor %}</select></label>{% endfor %}
+<label class="col-12">Skills (comma separated)<input class="form-control" name="skills" required maxlength="300" placeholder="Python, Pandas, HTML" value="{{ u.skills or '' }}"></label>
+<label class="col-12">Interests<textarea class="form-control" name="interests" maxlength="300">{{ u.interests or '' }}</textarea></label>
+<div class="col-12"><button class="btn btn-primary">Save profile</button></div></form>
+<form method="post" action="{{ url_for('run_recommendation') }}" class="mt-3"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<button class="btn btn-warning">Recommend projects from saved profile</button></form></div>{% endblock %}

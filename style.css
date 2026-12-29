@@ -1,0 +1,7 @@
+body{background:#eef3f8;color:#152238;font-family:"Segoe UI",system-ui,sans-serif}
+.navbar{background:#172a54}
+.hero{background:#172a54;color:#fff;padding:clamp(1.5rem,6vw,4.5rem);border-radius:4px 48px 4px 4px}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;max-width:18ch}
+.hero .btn{margin:.25rem}
+.panel{background:#fff;border:1px solid #cfd9e6;border-radius:8px;padding:1.25rem}
+.narrow{max-width:420px}.wide{max-width:760px}

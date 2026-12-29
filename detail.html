@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<div class="panel mx-auto wide"><h1 class="h3">{{ p.title }}</h1>
+<p>{{ p.description }}</p><dl>{% for label, value in [('Domain',p.domain),('Difficulty',p.difficulty),('Departments',p.departments),('Required skills',p.skills),('Technologies',p.technologies)] %}<dt>{{ label }}</dt><dd>{{ value }}</dd>{% endfor %}</dl>
+{% if session.role == 'student' %}<form method="post" action="{{ url_for('favourite', pid=p.id) }}"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="btn btn-warning">{{ 'Remove favourite' if saved else 'Save to favourites' }}</button></form>{% endif %}</div>{% endblock %}
