@@ -1,0 +1,17 @@
+INSERT INTO projects (title,domain,difficulty,departments,skills,technologies,description) VALUES
+('Student Marks Predictor','Machine Learning','Beginner','All','Python, Pandas, Machine Learning','Scikit-learn, Flask','Predict exam scores from study hours and attendance using regression.'),
+('Crop Recommendation Model','Machine Learning','Intermediate','AI&DS,CSE,ECE','Python, Machine Learning, NumPy','Scikit-learn, Flask','Suggest a crop from soil and weather values.'),
+('College Event Portal','Web Development','Beginner','All','HTML, CSS, JavaScript','Bootstrap, Flask, MySQL','A website where students register for college events.'),
+('Online Library System','Web Development','Intermediate','CSE,IT,AI&DS','Python, SQL, HTML','Flask, MySQL, Bootstrap','Manage books, members and issue records online.'),
+('Sales Insight Dashboard','Data Science','Beginner','All','Python, Pandas, Data Visualization','Matplotlib, Excel','Clean sales data and show monthly trends in charts.'),
+('Air Quality Forecasting','Data Science','Advanced','AI&DS,CSE,CIVIL','Python, Pandas, Time Series','Scikit-learn, Statsmodels','Forecast pollution levels from historical sensor readings.'),
+('Smart Irrigation System','IoT','Intermediate','ECE,EEE,MECH,CIVIL','Arduino, Sensors, C++','ESP32, Blynk','Water plants automatically based on soil moisture.'),
+('Energy Meter Monitor','IoT','Advanced','ECE,EEE','Embedded C, Sensors, Python','ESP32, MQTT, MySQL','Track electricity use live and raise overload alerts.'),
+('Password Strength Analyzer','Cyber Security','Beginner','All','Python, Security','Tkinter, Hashlib','Rate passwords and explain how to make them stronger.'),
+('Phishing URL Detector','Cyber Security','Intermediate','CSE,IT,AI&DS','Python, Machine Learning, Networking','Scikit-learn, Flask','Classify web links as safe or suspicious.'),
+('Expense Tracker App','Mobile Apps','Beginner','All','Java, Android, SQL','Android Studio, SQLite','Record daily spending and view category totals.'),
+('Campus Bus Tracker','Mobile Apps','Advanced','CSE,IT,ECE','Flutter, Dart, GPS','Firebase, Google Maps','Show the live location of college buses on a map.'),
+('Face Recognition Attendance','Computer Vision','Intermediate','AI&DS,CSE,IT,ECE','Python, OpenCV, Machine Learning','OpenCV, Flask, MySQL','Mark attendance from a camera with student consent.'),
+('Plant Disease Detection','Computer Vision','Advanced','AI&DS,CSE','Python, Deep Learning, OpenCV','TensorFlow, Keras','Identify leaf diseases from photos using a neural network.'),
+('FAQ Chatbot','NLP','Beginner','All','Python, NLP','Scikit-learn, Flask','Answer common college questions by matching similar text.'),
+('Resume Screening Assistant','NLP','Intermediate','AI&DS,CSE,IT','Python, NLP, Machine Learning','Scikit-learn, Pandas','Rank resumes against a job description for human review.');

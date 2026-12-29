@@ -1,0 +1,33 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(80) NOT NULL,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role VARCHAR(10) NOT NULL DEFAULT 'student',
+  department VARCHAR(20), year VARCHAR(1), skills VARCHAR(300), domain VARCHAR(60),
+  interests VARCHAR(300), experience VARCHAR(20), difficulty VARCHAR(20)
+);
+CREATE TABLE IF NOT EXISTS projects (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(150) NOT NULL,
+  domain VARCHAR(60) NOT NULL,
+  difficulty VARCHAR(20) NOT NULL,
+  departments VARCHAR(100) NOT NULL,
+  skills VARCHAR(300) NOT NULL,
+  technologies VARCHAR(300) NOT NULL,
+  description TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS favourites (
+  user_id INT NOT NULL, project_id INT NOT NULL,
+  PRIMARY KEY (user_id, project_id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS history (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  skills VARCHAR(300) NOT NULL,
+  results TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
